@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="org.example.patientmgtsystem.ui.AppointmentController"
+            style="-fx-background-color: #f5f5f5;">
+
+    <top>
+        <Label text="📅 Appointment Management"
+               style="-fx-background-color: #1565c0; -fx-text-fill: white; -fx-padding: 12 20;">
+            <font><Font name="System Bold" size="16"/></font>
+        </Label>
+    </top>
+
+    <center>
+        <VBox spacing="12" style="-fx-padding: 16;">
+
+            <!-- Assignment Form -->
+            <TitledPane text="Assign Patient to Doctor" collapsible="false"
+                        style="-fx-font-weight: bold;">
+                <GridPane hgap="10" vgap="8" style="-fx-padding: 10;">
+                    <columnConstraints>
+                        <ColumnConstraints minWidth="100" prefWidth="110"/>
+                        <ColumnConstraints prefWidth="180" hgrow="ALWAYS"/>
+                        <ColumnConstraints minWidth="100" prefWidth="110"/>
+                        <ColumnConstraints prefWidth="180" hgrow="ALWAYS"/>
+                    </columnConstraints>
+
+                    <Label text="Patient ID:"         GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                    <TextField fx:id="tfApptPatientId" promptText="e.g. P001"
+                               GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+                    <Label text="Doctor ID:"          GridPane.columnIndex="2" GridPane.rowIndex="0"/>
+                    <TextField fx:id="tfApptDoctorId"  promptText="e.g. D001"
+                               GridPane.columnIndex="3" GridPane.rowIndex="0"/>
+
+                    <Label text="Appointment Date:"   GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                    <DatePicker fx:id="dpApptDate" promptText="Select date"
+                                editable="false"
+                                GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+                    <Button text="📋 Assign"          onAction="#onAssign"
+                            style="-fx-background-color: #1565c0; -fx-text-fill: white; -fx-font-weight: bold;"
+                            prefWidth="130"
+                            GridPane.columnIndex="3" GridPane.rowIndex="1"/>
+                </GridPane>
+            </TitledPane>
+
+            <!-- Manage Existing Appointment -->
+            <TitledPane text="Manage Appointment" collapsible="false"
+                        style="-fx-font-weight: bold;">
+                <HBox spacing="10" style="-fx-padding: 8;" alignment="CENTER_LEFT">
+                    <Label text="Appointment ID:"/>
+                    <TextField fx:id="tfApptId" promptText="e.g. APT-XXXXXXXX" prefWidth="220"/>
+                    <Button text="❌ Cancel"   onAction="#onCancel"
+                            style="-fx-background-color: #c62828; -fx-text-fill: white;" prefWidth="110"/>
+                    <Button text="✅ Complete" onAction="#onComplete"
+                            style="-fx-background-color: #388e3c; -fx-text-fill: white;" prefWidth="110"/>
+                </HBox>
+            </TitledPane>
+
+            <!-- Filter -->
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label text="Filter:"/>
+                <ComboBox fx:id="cbFilterType" prefWidth="140"/>
+                <TextField fx:id="tfFilterId" promptText="Enter Patient/Doctor ID" prefWidth="220"/>
+                <Button text="🔍 Filter"   onAction="#onFilter"
+                        style="-fx-background-color: #f57c00; -fx-text-fill: white;" prefWidth="100"/>
+                <Button text="🔄 Show All" onAction="#onShowAll"
+                        style="-fx-background-color: #757575; -fx-text-fill: white;" prefWidth="100"/>
+            </HBox>
+
+            <Label fx:id="lblApptStatus" text="" style="-fx-font-size: 13; -fx-font-weight: bold;"/>
+
+            <!-- Table -->
+            <TableView fx:id="tableAppointments" VBox.vgrow="ALWAYS"
+                       onMouseClicked="#onSelectRow"
+                       style="-fx-border-color: #bdbdbd;">
+                <columns>
+                    <TableColumn fx:id="colApptId"      text="Appointment ID" prefWidth="150"/>
+                    <TableColumn fx:id="colApptPatient" text="Patient ID"     prefWidth="100"/>
+                    <TableColumn fx:id="colApptDoctor"  text="Doctor ID"      prefWidth="100"/>
+                    <TableColumn fx:id="colApptDate"    text="Date"           prefWidth="110"/>
+                    <TableColumn fx:id="colApptDay"     text="Day"            prefWidth="100"/>
+                    <TableColumn fx:id="colApptStatus"  text="Status"         prefWidth="110"/>
+                </columns>
+                <placeholder><Label text="No appointments yet."/></placeholder>
+            </TableView>
+
+        </VBox>
+    </center>
+
+    <bottom>
+        <Label text="Click a row to populate the Appointment ID field  |  Hospital enforces availability rules"
+               style="-fx-background-color: #e0e0e0; -fx-padding: 6 14; -fx-text-fill: #555;"/>
+    </bottom>
+
+</BorderPane>

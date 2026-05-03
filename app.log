@@ -1,0 +1,44 @@
+[2026-05-03 17:12:59] [INFO] Application started.
+[2026-05-03 17:15:11] [INFO] Application started.
+[2026-05-03 17:16:12] [INFO] Added patient: 
+[2026-05-03 17:17:14] [ERROR] Add failed: Patient with ID 'P001' already exists.
+[2026-05-03 17:17:24] [INFO] Added patient: 
+[2026-05-03 17:17:40] [INFO] Search by ID: P001
+[2026-05-03 17:17:53] [ERROR] Remove failed: ID cannot be empty.
+[2026-05-03 17:18:05] [ERROR] Remove failed: ID cannot be empty.
+[2026-05-03 17:18:24] [ERROR] Remove failed: No patient found with ID: P003
+[2026-05-03 17:18:34] [INFO] Removed patient: 
+[2026-05-03 17:19:17] [INFO] Added patient: 
+[2026-05-03 17:19:20] [INFO] Sorted by name.
+[2026-05-03 17:19:26] [INFO] Sorted by age.
+[2026-05-03 17:20:19] [INFO] Added patient: 
+[2026-05-03 17:20:24] [INFO] Sorted by name.
+[2026-05-03 17:20:27] [INFO] Sorted by age.
+[2026-05-03 17:20:41] [INFO] Search by name: Consolee
+[2026-05-03 17:21:00] [INFO] Sorted by age.
+[2026-05-03 17:21:17] [INFO] Removed patient: 
+[2026-05-03 17:22:41] [INFO] Added patient: 
+[2026-05-03 17:23:13] [INFO] Removed patient: 
+[2026-05-03 17:24:18] [INFO] Added patient: 
+[2026-05-03 17:24:21] [INFO] Sorted by name.
+[2026-05-03 17:24:27] [INFO] Sorted by age.
+[2026-05-03 19:48:10] [INFO] Application started.
+[2026-05-03 19:50:34] [INFO] Registered doctor: 
+[2026-05-03 19:50:47] [INFO] Doctor D001 set available.
+[2026-05-03 19:52:48] [INFO] Registered doctor: 
+[2026-05-03 19:53:17] [INFO] Doctor D002 set unavailable.
+[2026-05-03 19:55:59] [INFO] Registered doctor: 
+[2026-05-03 19:57:35] [INFO] Registered doctor: 
+[2026-05-03 19:57:48] [INFO] Doctor D004 set unavailable.
+[2026-05-03 19:58:18] [INFO] Search doctors by day: Monday
+[2026-05-03 19:58:30] [INFO] Search doctors by day: Tuesday
+[2026-05-03 20:00:12] [INFO] Registered doctor: 
+[2026-05-03 20:01:16] [ERROR] Assignment failed: Dr. Dr. Murenzi Steven does not work on Thursdays. Available days: Monday, Wednesday, Friday
+[2026-05-03 20:27:31] [ERROR] Assignment failed: Dr. Dr. Smith is currently unavailable.
+[2026-05-03 20:28:24] [INFO] Assigned patient  to doctor  on 2026-05-14
+[2026-05-03 20:30:29] [ERROR] Assignment failed: Dr. Dr. Mutamba Juliette does not work on Wednesdays. Available days: Monday, Tuesday, Thursday, Saturday
+[2026-05-03 20:30:42] [ERROR] Assignment failed: Dr. Dr. Smith is currently unavailable.
+[2026-05-03 20:30:50] [INFO] Assigned patient  to doctor  on 2026-05-20
+[2026-05-03 20:31:49] [INFO] Assigned patient  to doctor  on 2026-05-04
+[2026-05-03 20:31:59] [INFO] Completed appointment: APT-18EEBA47
+[2026-05-03 20:32:45] [INFO] Cancelled appointment: APT-407E5989

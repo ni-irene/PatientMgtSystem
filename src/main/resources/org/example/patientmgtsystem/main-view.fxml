@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="org.example.patientmgtsystem.ui.MainController"
+            prefWidth="900" prefHeight="620"
+            style="-fx-background-color: #f5f5f5;">
+
+    <!-- ── TOP: Title ── -->
+    <top>
+        <Label text="🏥 Patient Management System"
+               style="-fx-background-color: #1565c0; -fx-text-fill: white; -fx-padding: 14 20;">
+            <font><Font name="System Bold" size="18"/></font>
+        </Label>
+    </top>
+
+    <!-- ── CENTER: Form + Table ── -->
+    <center>
+        <VBox spacing="12" style="-fx-padding: 16;">
+
+            <!-- Input Form -->
+            <TitledPane text="Patient Details" collapsible="false"
+                        style="-fx-font-weight: bold;">
+                <GridPane hgap="10" vgap="8" style="-fx-padding: 10;">
+                    <columnConstraints>
+                        <ColumnConstraints minWidth="90" prefWidth="100"/>
+                        <ColumnConstraints prefWidth="180" hgrow="ALWAYS"/>
+                        <ColumnConstraints minWidth="90" prefWidth="100"/>
+                        <ColumnConstraints prefWidth="180" hgrow="ALWAYS"/>
+                    </columnConstraints>
+
+                    <Label text="Patient ID:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                    <TextField fx:id="tfId" promptText="e.g. P001"
+                               GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+                    <Label text="Full Name:" GridPane.columnIndex="2" GridPane.rowIndex="0"/>
+                    <TextField fx:id="tfName" promptText="e.g. Jane Doe"
+                               GridPane.columnIndex="3" GridPane.rowIndex="0"/>
+
+                    <Label text="Age:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                    <TextField fx:id="tfAge" promptText="e.g. 34"
+                               GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+                    <Label text="Diagnosis:" GridPane.columnIndex="2" GridPane.rowIndex="1"/>
+                    <TextField fx:id="tfDiagnosis" promptText="e.g. Hypertension"
+                               GridPane.columnIndex="3" GridPane.rowIndex="1"/>
+
+                    <Label text="Contact:" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                    <TextField fx:id="tfContact" promptText="e.g. 0712345678"
+                               GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+                </GridPane>
+            </TitledPane>
+
+            <!-- Action Buttons -->
+            <HBox spacing="10">
+                <Button text="➕ Add Patient"    onAction="#onAdd"
+                        style="-fx-background-color: #1976d2; -fx-text-fill: white;" prefWidth="140"/>
+                <Button text="🗑 Remove by ID"   onAction="#onRemove"
+                        style="-fx-background-color: #c62828; -fx-text-fill: white;" prefWidth="140"/>
+                <Button text="🔄 Show All"       onAction="#onShowAll"
+                        style="-fx-background-color: #388e3c; -fx-text-fill: white;" prefWidth="120"/>
+                <Button text="✖ Clear Fields"    onAction="#onClear"
+                        style="-fx-background-color: #757575; -fx-text-fill: white;" prefWidth="120"/>
+            </HBox>
+
+            <!-- Search Bar -->
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label text="Search:"/>
+                <TextField fx:id="tfSearch" promptText="Enter ID or Name..." prefWidth="260"/>
+                <Button text="🔍 By ID"   onAction="#onSearchById"
+                        style="-fx-background-color: #f57c00; -fx-text-fill: white;" prefWidth="100"/>
+                <Button text="🔍 By Name" onAction="#onSearchByName"
+                        style="-fx-background-color: #f57c00; -fx-text-fill: white;" prefWidth="110"/>
+                <Button text="⬆ Sort Name" onAction="#onSortByName"
+                        style="-fx-background-color: #6a1b9a; -fx-text-fill: white;" prefWidth="110"/>
+                <Button text="⬆ Sort Age"  onAction="#onSortByAge"
+                        style="-fx-background-color: #6a1b9a; -fx-text-fill: white;" prefWidth="100"/>
+            </HBox>
+
+            <!-- Status Label -->
+            <Label fx:id="lblStatus" text="" style="-fx-font-size: 13; -fx-font-weight: bold;"/>
+
+            <!-- TableView -->
+            <TableView fx:id="tablePatients" VBox.vgrow="ALWAYS" style="-fx-border-color: #bdbdbd;">
+                <columns>
+                    <TableColumn fx:id="colId"        text="ID"          prefWidth="80"/>
+                    <TableColumn fx:id="colName"      text="Name"        prefWidth="180"/>
+                    <TableColumn fx:id="colAge"       text="Age"         prefWidth="60"/>
+                    <TableColumn fx:id="colDiagnosis" text="Diagnosis"   prefWidth="200"/>
+                    <TableColumn fx:id="colContact"   text="Contact"     prefWidth="140"/>
+                </columns>
+                <placeholder><Label text="No patients to display."/></placeholder>
+            </TableView>
+
+        </VBox>
+    </center>
+
+    <!-- ── BOTTOM: Footer ── -->
+    <bottom>
+        <Label text="Data is auto-saved to patients.csv  |  Logs written to app.log"
+               style="-fx-background-color: #e0e0e0; -fx-padding: 6 14; -fx-text-fill: #555;">
+        </Label>
+    </bottom>
+
+</BorderPane>

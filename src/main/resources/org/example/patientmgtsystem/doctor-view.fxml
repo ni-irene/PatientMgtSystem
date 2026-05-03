@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="org.example.patientmgtsystem.ui.DoctorController"
+            style="-fx-background-color: #f5f5f5;">
+
+    <top>
+        <Label text="👨‍⚕️ Doctor Management"
+               style="-fx-background-color: #00695c; -fx-text-fill: white; -fx-padding: 12 20;">
+            <font><Font name="System Bold" size="16"/></font>
+        </Label>
+    </top>
+
+    <center>
+        <VBox spacing="12" style="-fx-padding: 16;">
+
+            <!-- Registration Form -->
+            <TitledPane text="Register / Select Doctor" collapsible="false"
+                        style="-fx-font-weight: bold;">
+                <GridPane hgap="10" vgap="8" style="-fx-padding: 10;">
+                    <columnConstraints>
+                        <ColumnConstraints minWidth="110" prefWidth="120"/>
+                        <ColumnConstraints prefWidth="180" hgrow="ALWAYS"/>
+                        <ColumnConstraints minWidth="110" prefWidth="120"/>
+                        <ColumnConstraints prefWidth="180" hgrow="ALWAYS"/>
+                    </columnConstraints>
+
+                    <Label text="Doctor ID:"       GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                    <TextField fx:id="tfDoctorId"  promptText="e.g. D001"
+                               GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+                    <Label text="Full Name:"        GridPane.columnIndex="2" GridPane.rowIndex="0"/>
+                    <TextField fx:id="tfDoctorName" promptText="e.g. John Smith"
+                               GridPane.columnIndex="3" GridPane.rowIndex="0"/>
+
+                    <Label text="Specialization:"   GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                    <TextField fx:id="tfSpecialization" promptText="e.g. Cardiology"
+                               GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+                    <Label text="Max Patients/Day:" GridPane.columnIndex="2" GridPane.rowIndex="1"/>
+                    <TextField fx:id="tfMaxPerDay"  promptText="e.g. 10"
+                               GridPane.columnIndex="3" GridPane.rowIndex="1"/>
+
+                    <Label text="Available Days:"   GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                    <TextField fx:id="tfDays"       promptText="Monday,Wednesday,Friday"
+                               GridPane.columnIndex="1" GridPane.rowIndex="2"
+                               GridPane.columnSpan="3"/>
+                </GridPane>
+            </TitledPane>
+
+            <!-- Action Buttons -->
+            <HBox spacing="10">
+                <Button text="➕ Register Doctor"   onAction="#onAddDoctor"
+                        style="-fx-background-color: #00695c; -fx-text-fill: white;" prefWidth="150"/>
+                <Button text="🗑 Remove Doctor"     onAction="#onRemoveDoctor"
+                        style="-fx-background-color: #c62828; -fx-text-fill: white;" prefWidth="140"/>
+                <Button text="✅ Set Available"     onAction="#onSetAvailable"
+                        style="-fx-background-color: #388e3c; -fx-text-fill: white;" prefWidth="130"/>
+                <Button text="🚫 Set Unavailable"  onAction="#onSetUnavailable"
+                        style="-fx-background-color: #e65100; -fx-text-fill: white;" prefWidth="140"/>
+            </HBox>
+
+            <!-- Search / Filter -->
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label text="Search by Day:"/>
+                <TextField fx:id="tfDoctorSearch" promptText="e.g. Monday" prefWidth="180"/>
+                <Button text="🔍 Search"         onAction="#onSearchByDay"
+                        style="-fx-background-color: #f57c00; -fx-text-fill: white;" prefWidth="100"/>
+                <Button text="✅ Show Available" onAction="#onShowAvailable"
+                        style="-fx-background-color: #1565c0; -fx-text-fill: white;" prefWidth="140"/>
+                <Button text="🔄 Show All"       onAction="#onShowAll"
+                        style="-fx-background-color: #757575; -fx-text-fill: white;" prefWidth="100"/>
+                <Button text="⬆ Sort Name"       onAction="#onSortDoctors"
+                        style="-fx-background-color: #6a1b9a; -fx-text-fill: white;" prefWidth="110"/>
+            </HBox>
+
+            <Label fx:id="lblDoctorStatus" text="" style="-fx-font-size: 13; -fx-font-weight: bold;"/>
+
+            <!-- Table -->
+            <TableView fx:id="tableDoctors" VBox.vgrow="ALWAYS"
+                       onMouseClicked="#onSelectRow"
+                       style="-fx-border-color: #bdbdbd;">
+                <columns>
+                    <TableColumn fx:id="colDId"    text="ID"             prefWidth="70"/>
+                    <TableColumn fx:id="colDName"  text="Name"           prefWidth="160"/>
+                    <TableColumn fx:id="colDSpec"  text="Specialization" prefWidth="160"/>
+                    <TableColumn fx:id="colDAvail" text="Available"      prefWidth="80"/>
+                    <TableColumn fx:id="colDMax"   text="Max/Day"        prefWidth="75"/>
+                    <TableColumn fx:id="colDDays"  text="Working Days"   prefWidth="240"/>
+                </columns>
+                <placeholder><Label text="No doctors registered yet."/></placeholder>
+            </TableView>
+
+        </VBox>
+    </center>
+
+    <bottom>
+        <Label text="Click a row to populate the form  |  Days format: Monday,Tuesday,..."
+               style="-fx-background-color: #e0e0e0; -fx-padding: 6 14; -fx-text-fill: #555;"/>
+    </bottom>
+
+</BorderPane>
